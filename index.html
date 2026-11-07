@@ -6,7 +6,8 @@
 <title>Cahier de Laboratoire - Sciences CM1/CM2 (v2.5)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Librairies locales (dossier lib/) : fonctionnent même si le réseau de l'école bloque les CDN -->
 <script src="lib/jspdf.umd.min.js"></script>
@@ -14,6 +15,7 @@
 <script src="lib/Sortable.min.js"></script>
 
 <style>
+
   :root {
     --bg-body: #e8e4d9; --bg-paper: #fdfcf5; --ink: #2c2c2c; --ink-light: #4a4a4a;
     --border: #d9d0b8; --accent: #2e7d32; --accent-hover: #1b5e20;
@@ -366,9 +368,1052 @@
   .code-input { width:100%; padding:10px 12px; font-size:1.1rem; border:1px solid var(--border); border-radius:6px; background:var(--bg-paper); color:var(--ink); }
   .code-error { color:var(--danger); font-size:.85rem; min-height:1.2em; margin-top:6px; }
   @media print { .save-reminder { display:none !important; } }
+
+  /* ======================================================================
+     REDESIGN MAJEUR - INTERFACE ENFANT ULTRA-LISIBLE (v4.0)
+     - Cadres géants, navigation par pages, 12 thèmes, accessibilité max
+  ====================================================================== */
+
+  /* ------- FONTS & BASE ------- */
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap');
+  
+  :root {
+    --font-main: 'Fredoka', 'Baloo 2', 'Nunito', system-ui, sans-serif;
+    --font-ui: 'Nunito', 'Fredoka', system-ui, sans-serif;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --shadow-soft: 0 8px 32px rgba(0,0,0,0.08);
+    --shadow-medium: 0 12px 40px rgba(0,0,0,0.12);
+    --shadow-strong: 0 16px 48px rgba(0,0,0,0.16);
+    --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-smooth: 0.3s ease;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: var(--font-main);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background var(--transition-smooth), color var(--transition-smooth);
+  }
+
+  /* ------- APP CONTAINER - PLEINE LARGEUR, TRÈS GRAND ------- */
+  .app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-strong);
+    border: 3px solid var(--border);
+    position: relative;
+    min-height: calc(100vh - 40px);
+  }
+
+  /* ------- THEMES - 12 OPTIONS ------- */
+  
+  /* 1. PASTEL MAGIQUE (Clair défaut) */
+  body.theme-pastel {
+    --bg-body: #fdf6ff;
+    --bg-paper: #ffffff;
+    --bg-card: #fefcff;
+    --ink: #2d1b3d;
+    --ink-light: #6b4c7a;
+    --ink-muted: #9d7fb8;
+    --border: #e8c5f0;
+    --accent: #d946ef;
+    --accent-hover: #c026d3;
+    --accent-soft: #fae8ff;
+    --header-bg: #faf5ff;
+    --phase-bg: #fdf4ff;
+    --trigger-bg: #fef7e8;
+    --trigger-border: #fde047;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --focus-ring: rgba(217, 70, 239, 0.25);
+  }
+
+  /* 2. PASTEL DOUX (Clair alternatif) */
+  body.theme-pastel-soft {
+    --bg-body: #f0fdfa;
+    --bg-paper: #ffffff;
+    --bg-card: #f0fdfa;
+    --ink: #134e4a;
+    --ink-light: #14b8a6;
+    --ink-muted: #5eead4;
+    --border: #99f6e4;
+    --accent: #0d9488;
+    --accent-hover: #0f766e;
+    --accent-soft: #ccfbf1;
+    --header-bg: #ecfdf5;
+    --phase-bg: #f0fdfa;
+    --trigger-bg: #e6fffb;
+    --trigger-border: #5eead4;
+    --success: #16a34a;
+    --danger: #f97316;
+    --focus-ring: rgba(13, 148, 136, 0.25);
+  }
+
+  /* 3. SOLEIL & AGRUMES (Clair vitaminé) */
+  body.theme-sunshine {
+    --bg-body: #fffbeb;
+    --bg-paper: #ffffff;
+    --bg-card: #fffbeb;
+    --ink: #78350f;
+    --ink-light: #b45309;
+    --ink-muted: #d97706;
+    --border: #fde68a;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --accent-soft: #fef3c7;
+    --header-bg: #fefce8;
+    --phase-bg: #fffbeb;
+    --trigger-bg: #fef9c3;
+    --trigger-border: #facc15;
+    --success: #22c55e;
+    --danger: #ec4899;
+    --focus-ring: rgba(245, 158, 11, 0.25);
+  }
+
+  /* 4. ESPACE COSMIQUE (Sombre) */
+  body.theme-space {
+    --bg-body: #080f1e;
+    --bg-paper: #0f172a;
+    --bg-card: #111827;
+    --ink: #f8fafc;
+    --ink-light: #94a3b8;
+    --ink-muted: #64748b;
+    --border: #1e293b;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --accent-soft: #1e3a5f;
+    --header-bg: #0f172a;
+    --phase-bg: #080f1e;
+    --trigger-bg: #1e293b;
+    --trigger-border: #3b82f6;
+    --success: #34d399;
+    --danger: #f87171;
+    --focus-ring: rgba(96, 165, 250, 0.3);
+  }
+
+  /* 5. FORÊT ENCHANTÉE (Sombre nature) */
+  body.theme-forest-dark {
+    --bg-body: #052e16;
+    --bg-paper: #0a3d1a;
+    --bg-card: #0f4d1f;
+    --ink: #ecfdf5;
+    --ink-light: #86efac;
+    --ink-muted: #4ade80;
+    --border: #14532d;
+    --accent: #4ade80;
+    --accent-hover: #22c55e;
+    --accent-soft: #0f4d1f;
+    --header-bg: #0a3d1a;
+    --phase-bg: #052e16;
+    --trigger-bg: #14532d;
+    --trigger-border: #4ade80;
+    --success: #60a5fa;
+    --danger: #fb923c;
+    --focus-ring: rgba(74, 222, 128, 0.3);
+  }
+
+  /* 6. OCÉAN PROFOND (Sombre bleu) */
+  body.theme-ocean {
+    --bg-body: #0c1d2e;
+    --bg-paper: #11273d;
+    --bg-card: #15304d;
+    --ink: #f0f9ff;
+    --ink-light: #7dd3fc;
+    --ink-muted: #38bdf8;
+    --border: #1e3a5f;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --accent-soft: #164e6e;
+    --header-bg: #11273d;
+    --phase-bg: #0c1d2e;
+    --trigger-bg: #1e3a5f;
+    --trigger-border: #38bdf8;
+    --success: #34d399;
+    --danger: #fda4af;
+    --focus-ring: rgba(56, 189, 248, 0.3);
+  }
+
+  /* 7. NUIT ÉTOILÉE (Sombre violet) */
+  body.theme-night {
+    --bg-body: #1a0a2e;
+    --bg-paper: #240b36;
+    --bg-card: #2d0c42;
+    --ink: #faf5ff;
+    --ink-light: #d8b4fe;
+    --ink-muted: #c084fc;
+    --border: #3f1058;
+    --accent: #c084fc;
+    --accent-hover: #a855f7;
+    --accent-soft: #3f1058;
+    --header-bg: #240b36;
+    --phase-bg: #1a0a2e;
+    --trigger-bg: #3f1058;
+    --trigger-border: #c084fc;
+    --success: #34d399;
+    --danger: #f87171;
+    --focus-ring: rgba(192, 132, 252, 0.3);
+  }
+
+  /* 8. ROSE BONBON (Clair girly/fun) */
+  body.theme-candy {
+    --bg-body: #fdf2f8;
+    --bg-paper: #ffffff;
+    --bg-card: #fdf2f8;
+    --ink: #831843;
+    --ink-light: #db2777;
+    --ink-muted: #f472b6;
+    --border: #fbcfe8;
+    --accent: #ec4899;
+    --accent-hover: #db2777;
+    --accent-soft: #fce7f3;
+    --header-bg: #fdf2f8;
+    --phase-bg: #fdf2f8;
+    --trigger-bg: #fce7f3;
+    --trigger-border: #f472b6;
+    --success: #22c55e;
+    --danger: #f97316;
+    --focus-ring: rgba(236, 72, 153, 0.25);
+  }
+
+  /* 9. JUNGLE TROPICALE (Clair vert vif) */
+  body.theme-jungle {
+    --bg-body: #ecfdf5;
+    --bg-paper: #ffffff;
+    --bg-card: #ecfdf5;
+    --ink: #064e3b;
+    --ink-light: #059669;
+    --ink-muted: #34d399;
+    --border: #a7f3d0;
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-soft: #d1fae5;
+    --header-bg: #f0fdf4;
+    --phase-bg: #ecfdf5;
+    --trigger-bg: #d1fae5;
+    --trigger-border: #34d399;
+    --success: #f59e0b;
+    --danger: #ec4899;
+    --focus-ring: rgba(16, 185, 129, 0.25);
+  }
+
+  /* 10. COUCHER DE SOLEIL (Clair orange/rose) */
+  body.theme-sunset {
+    --bg-body: #fff7ed;
+    --bg-paper: #ffffff;
+    --bg-card: #fff7ed;
+    --ink: #7c2d12;
+    --ink-light: #ea580c;
+    --ink-muted: #fb923c;
+    --border: #fed7aa;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --accent-soft: #ffedd5;
+    --header-bg: #fff7ed;
+    --phase-bg: #fff7ed;
+    --trigger-bg: #ffedd5;
+    --trigger-border: #fb923c;
+    --success: #22c55e,
+    --danger: #ec4899,
+    --focus-ring: rgba(249, 115, 22, 0.25);
+  }
+
+  /* 11. MINIMAL MONOCHROME (Clair épuré) */
+  body.theme-minimal {
+    --bg-body: #fafafa;
+    --bg-paper: #ffffff;
+    --bg-card: #fafafa;
+    --ink: #171717;
+    --ink-light: #525252;
+    --ink-muted: #a3a3a3;
+    --border: #e5e5e5;
+    --accent: #262626;
+    --accent-hover: #000000;
+    --accent-soft: #f5f5f5;
+    --header-bg: #fafafa;
+    --phase-bg: #ffffff;
+    --trigger-bg: #f5f5f5;
+    --trigger-border: #d4d4d4;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --focus-ring: rgba(38, 38, 38, 0.2);
+  }
+
+  /* 12. ARC-EN-CIEL (Fun max) */
+  body.theme-rainbow {
+    --bg-body: linear-gradient(135deg, #fdf6ff 0%, #f0fdfa 25%, #fffbeb 50%, #ecfdf5 75%, #fdf2f8 100%);
+    --bg-paper: #ffffff;
+    --bg-card: #ffffff;
+    --ink: #2d1b3d;
+    --ink-light: #6b4c7a;
+    --ink-muted: #9d7fb8;
+    --border: #e8c5f0;
+    --accent: #d946ef;
+    --accent-hover: #c026d3;
+    --accent-soft: #fae8ff;
+    --header-bg: linear-gradient(90deg, #fae8ff, #ccfbf1, #fef3c7, #d1fae5, #fce7f3);
+    --phase-bg: #fdf4ff;
+    --trigger-bg: #fef7e8;
+    --trigger-border: #fbd38d;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --focus-ring: rgba(217, 70, 239, 0.25);
+  }
+
+  /* Application des backgrounds */
+  body.theme-rainbow {
+    background: var(--bg-body) !important;
+  }
+  body:not(.theme-rainbow) {
+    background: var(--bg-body) !important;
+  }
+
+  .app-container {
+    background: var(--bg-paper) !important;
+    color: var(--ink) !important;
+  }
+
+  /* ------- PAGE NAVIGATION (NEW) ------- */
+  .page-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .page-btn {
+    min-height: 56px;
+    min-width: 140px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--shadow-soft);
+  }
+  .page-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: var(--shadow-medium);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .page-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px var(--focus-ring);
+  }
+  .page-btn:focus-visible {
+    outline: 4px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* ------- HEADER ------- */
+  .lab-header {
+    padding: 24px;
+    margin: -32px -32px 28px -32px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-bottom: 4px solid var(--accent);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .lab-title {
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  .lab-title .icon {
+    font-size: 2.5rem;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+
+  /* ------- GAMIFICATION BAR - GRAND ET VISIBLE ------- */
+  .gamify-bar {
+    padding: 20px 28px;
+    border-radius: var(--radius-xl);
+    margin-bottom: 32px;
+    font-size: 1.2rem;
+    border: 3px solid var(--border);
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--trigger-bg) 100%);
+  }
+  .gamify-bar .badge-pill {
+    padding: 8px 20px;
+    font-size: 1rem;
+    border-radius: 30px;
+    background: var(--accent);
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 4px 16px var(--focus-ring);
+  }
+
+  /* ------- THEME SELECTOR - GRAND ET VISIBLE ------- */
+  #themeSelector {
+    min-height: 52px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    cursor: pointer;
+    min-width: 220px;
+  }
+
+  /* ------- SECTIONS - CADRES TRÈS GRANDS ------- */
+  .section-block {
+    margin-bottom: 36px;
+    border-radius: var(--radius-xl);
+    border-width: 3px;
+    box-shadow: var(--shadow-medium);
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 22px 28px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-bottom: 3px solid var(--border);
+  }
+  .section-header h2 {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-content {
+    padding: 28px;
+  }
+
+  /* ------- OBSERVATION BLOCKS - TRÈS GRANDS ------- */
+  .observation-block {
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 24px;
+    border-width: 3px;
+    box-shadow: var(--shadow-soft);
+    background: var(--bg-card);
+  }
+  .obs-header {
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+  .obs-type {
+    padding: 8px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+  }
+  .datetime-input {
+    font-size: 1rem;
+    padding: 8px 14px;
+    min-width: 200px;
+  }
+
+  /* ------- IMAGE ZONE - TRÈS GRANDE ------- */
+  .img-zone {
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    margin: 18px 0;
+    min-height: 200px;
+    border-width: 3px;
+  }
+  .img-zone.has-img {
+    padding: 0;
+  }
+  .img-zone img {
+    max-height: 320px;
+    border-radius: var(--radius-md);
+  }
+  .img-zone .placeholder {
+    font-size: 1.1rem;
+    gap: 12px;
+  }
+  .img-zone .placeholder::before {
+    content: '📷';
+    font-size: 3rem;
+  }
+
+  /* ------- TEXT ZONES - GRANDES ZONES DE SAISIE ------- */
+  .text-zone {
+    margin-top: 8px;
+  }
+  .scaffolding-select {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink-light);
+    cursor: pointer;
+  }
+  .scaffolding-select:focus {
+    border-color: var(--accent);
+    color: var(--ink);
+    outline: none;
+    box-shadow: 0 0 0 5px var(--focus-ring);
+  }
+  .text-zone textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 18px 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-main);
+    resize: vertical;
+    transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  }
+  .text-zone textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 5px var(--focus-ring);
+  }
+  .text-zone textarea:valid:not(:placeholder-shown) {
+    border-color: var(--success);
+  }
+  .char-count {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: var(--ink-muted);
+  }
+
+  /* ------- BUTTONS - TRÈS GRANDS, HAUTEUR DE DOIGT ------- */
+  .btn, button.btn {
+    min-height: 56px;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    font-family: var(--font-ui);
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-smooth), transform 0.15s var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 6px 20px var(--focus-ring);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 28px var(--focus-ring);
+  }
+  .btn-primary:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 3px solid var(--border);
+  }
+  .btn-secondary:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: white;
+  }
+  .btn-danger:hover {
+    filter: brightness(1.15);
+    transform: translateY(-4px) scale(1.03);
+  }
+  .btn-icon {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    font-size: 1.4rem;
+  }
+  .btn-small {
+    min-height: 44px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+
+  /* Focus visible pour accessibilité */
+  .btn:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 4px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* ------- TRIGGERS - CARTES TRÈS GRANDES ------- */
+  .triggers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 18px;
+  }
+  .trigger-card {
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    border-width: 3px;
+    cursor: pointer;
+    transition: all var(--transition-smooth), transform 0.2s var(--transition-bounce);
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .trigger-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-strong);
+  }
+  .trigger-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 4px var(--focus-ring), var(--shadow-medium);
+  }
+  .trigger-card .emoji {
+    font-size: 3.5rem;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+  .trigger-card .title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    min-height: 3.2em;
+    line-height: 1.4;
+  }
+  .trigger-card .teaser {
+    font-size: 0.95rem;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ------- COMPACT META - GRAND ------- */
+  .compact-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px 28px;
+    border-radius: var(--radius-lg);
+    border: 3px dashed var(--border);
+    background: var(--header-bg);
+    margin-bottom: 28px;
+  }
+  .meta-group {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .meta-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink-light);
+  }
+  .meta-group input,
+  .meta-group select {
+    padding: 14px 18px;
+    font-size: 1.05rem;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-weight: 600;
+  }
+  .meta-group input:focus,
+  .meta-group select:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 5px var(--focus-ring);
+  }
+
+  /* ------- MODALS - GRANDES ------- */
+  .modal-overlay {
+    background: rgba(0,0,0,0.55);
+  }
+  .modal-box {
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    max-width: 600px;
+    width: 92%;
+    box-shadow: var(--shadow-strong);
+    border: 3px solid var(--border);
+  }
+  .modal-box.modal-large {
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow: auto;
+  }
+  .modal-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--border);
+  }
+  .modal-actions {
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  /* ------- FLOATING NAV ------- */
+  .floating-nav {
+    bottom: 32px;
+    right: 32px;
+    gap: 14px;
+  }
+  .fab-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    box-shadow: var(--shadow-medium);
+  }
+  .fab-btn:hover {
+    transform: scale(1.12);
+  }
+
+  /* ------- VOICE BUTTONS ------- */
+  .voice-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink);
+    gap: 8px;
+  }
+  .voice-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ------- PROGRESS BAR ------- */
+  .progress-wrap {
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    background: var(--header-bg);
+    border: 2px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .progress-bar {
+    height: 16px;
+    border-radius: 10px;
+  }
+  .progress-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  /* ------- TAB PANELS ------- */
+  .tabs {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 12px 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-width: 2px;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  /* ------- FOOTER ------- */
+  .lab-footer {
+    margin-top: 32px;
+    padding: 20px 0;
+    font-size: 0.95rem;
+    border-top: 2px solid var(--border);
+  }
+  .status-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* ------- PRINT ------- */
+  @media print {
+    body { background: white !important; padding: 0; }
+    .app-container { box-shadow: none; border: none; border-radius: 0; max-width: 100%; padding: 0; }
+    .lab-header, .btn, .scaffolding-select, .img-zone input, .img-actions, .btn-delete-obs,
+    .add-phase-btn, .lab-footer, .modal-overlay, .compact-meta, .page-nav, .floating-nav,
+    .gamify-bar, .progress-wrap { display: none !important; }
+    .section-block { break-inside: avoid; page-break-inside: avoid; margin-bottom: 20px; }
+    .observation-block { break-inside: avoid; page-break-inside: avoid; }
+  }
+
+  /* ------- RESPONSIVE MOBILE ------- */
+  @media (max-width: 900px) {
+    body { padding: 12px; font-size: 1.05rem; }
+    .app-container { padding: 20px; border-radius: 0; min-height: 100vh; }
+    .lab-header { margin: -20px -20px 20px -20px; padding: 18px; }
+    .section-content { padding: 20px; }
+    .observation-block { padding: 20px; }
+    .compact-meta { flex-direction: column; padding: 18px; }
+    .meta-group { min-width: 100%; }
+    .triggers-grid { grid-template-columns: 1fr; }
+    .page-btn { min-width: 120px; padding: 12px 20px; font-size: 1rem; }
+    .floating-nav { bottom: 20px; right: 20px; }
+    .fab-btn { width: 56px; height: 56px; font-size: 1.4rem; }
+    .gamify-bar { padding: 16px 20px; font-size: 1.1rem; }
+  }
+
+  /* ------- PAGE CONTENT VISIBILITY ------- */
+  .page-content {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .page-content.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+
+  /* ---------- NAVIGATION PAR PAGE (v4.2) ---------- */
+  body[data-page] .section-block,
+  body[data-page] .compact-meta { display: none; }
+  body[data-page="page-meta"] .compact-meta { display: flex; }
+  body[data-page="page-meta"] #blockTriggers { display: block; }
+  body[data-page="page-initial"] #blockInitial { display: block; }
+  body[data-page="page-phases"] #blockPhases { display: block; }
+  body[data-page="page-conclusion"] #blockConclusion { display: block; }
+  body[data-page="page-pyp"] #blockPYP { display: block; }
+  body[data-page="page-action"] #blockAction { display: block; }
+  body[data-page] #blockIA { display: none; }
+
+  @media print {
+    body[data-page] .section-block { display: block !important; }
+    body[data-page] .compact-meta { display: flex !important; }
+    .page-nav, .page-pager, .floating-nav, .gamify-bar, .save-reminder, .lab-header .header-actions { display: none !important; }
+  }
+
+
+  /* ---------- PHASES 2, 3, 4 : SCIENCES, DESSIN & ?VALUATION ---------- */
+  /* Bo?te ? mots scientifiques */
+  .science-words-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    background: var(--header-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .science-words-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-light);
+  }
+  .word-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .word-tag:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  /* Bloc expérience témoin & variables */
+  .exp-control-box {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: var(--header-bg);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+  }
+  .exp-control-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .exp-control-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 700px) {
+    .exp-control-fields { grid-template-columns: 1fr; }
+  }
+  .exp-control-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .exp-control-field label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-light);
+  }
+  .exp-control-field input {
+    font-size: 0.95rem;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    width: 100%;
+  }
+
+  /* Canvas de dessin d'observation */
+  .draw-canvas-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  #drawCanvas {
+    background: #ffffff;
+    border: 3px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-soft);
+    cursor: crosshair;
+    touch-action: none;
+    max-width: 100%;
+  }
+  .draw-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .color-swatch.active {
+    transform: scale(1.22);
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .line-size-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-paper);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .line-size-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Grille d'Évaluation enseignant */
+  .eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+  }
+  .eval-table th, .eval-table td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    font-size: 0.9rem;
+  }
+  .eval-table th {
+    background: var(--header-bg);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .eval-choices {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .eval-btn {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .eval-btn.selected-1 { background: #fee2e2; color: #991b1b; border-color: #ef4444; font-weight: 800; }
+  .eval-btn.selected-2 { background: #fef3c7; color: #92400e; border-color: #f59e0b; font-weight: 800; }
+  .eval-btn.selected-3 { background: #dcfce7; color: #166534; border-color: #22c55e; font-weight: 800; }
+  .eval-btn.selected-4 { background: #dbeafe; color: #1e40af; border-color: #3b82f6; font-weight: 800; }
+
+  @media print {
+    .exp-control-box { break-inside: avoid; page-break-inside: avoid; }
+    .eval-table { break-inside: avoid; page-break-inside: avoid; }
+  }
+
 </style>
 </head>
-<body>
+<body class="theme-pastel" data-page="page-meta">
 
 <div class="app-container" id="appContainer">
 
@@ -382,6 +1427,7 @@
       <button class="btn btn-secondary" id="btnOpenFile" title="Rouvrir un cahier enregistré (.json)">📂 Ouvrir mon cahier</button>
       <button class="btn btn-primary" id="btnExportPDF" title="Exporter en PDF">📄 Exporter PDF</button>
       <button class="btn btn-secondary pyp-only-inline teacher-only-inline" id="btnGuide" title="Guide enseignant et programmation des séances">📘 Guide</button>
+      <button class="btn btn-secondary teacher-only-inline" id="btnEval" title="Grille d'Évaluation formative des comp?tences">🎯 Évaluation</button>
       <button class="btn btn-secondary pyp-only-inline teacher-only-inline" id="btnLivrables" title="Produire un document (carnet d'étape, lettre aux parents…)">📦 Livrables</button>
       <button class="btn btn-secondary teacher-only-inline" id="btnLock" title="Repasser en mode élève sur cet appareil">🎓 Mode élève</button>
       <button class="btn btn-icon teacher-only-inline" id="btnSettings" title="Paramètres">⚙️</button>
@@ -395,6 +1441,48 @@
     <button class="btn btn-primary btn-small" type="button" id="btnSaveFile2">💾 Enregistrer mon cahier</button>
   </div>
 
+  
+  <!-- ========== BARRE DE GAMIFICATION & THÈMES (v3.0) ========== -->
+  <div class="gamify-bar" id="gamifyBar">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-size:1.4rem;">🌟</span>
+      <div>
+        <div id="gamifyTitle" style="font-size:1.05rem;">Super Explorateur de la Science !</div>
+        <div style="font-size:0.8rem; opacity:0.9;" id="gamifySubtitle">Remplis les rubriques pour gagner des étoiles et des badges !</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <span class="badge-pill" id="starCounter">⭐ 0 Étoiles</span>
+      <span class="badge-pill" id="badgeStatus">🏆 Débutant</span>
+      <select id="themeSelector" class="pyp-input" title="Choisir les couleurs du cahier">
+        <option value="theme-pastel">🌸 Pastel magique</option>
+        <option value="theme-pastel-soft">🌿 Menthe douce</option>
+        <option value="theme-sunshine">☀️ Soleil doré</option>
+        <option value="theme-candy">🍬 Bonbon rose</option>
+        <option value="theme-jungle">🌴 Jungle</option>
+        <option value="theme-sunset">🌅 Coucher de soleil</option>
+        <option value="theme-minimal">⬜ Minimal</option>
+        <option value="theme-rainbow">🌈 Arc-en-ciel</option>
+        <option value="theme-space">🚀 Espace (sombre)</option>
+        <option value="theme-forest-dark">🌲 Forêt de nuit (sombre)</option>
+        <option value="theme-ocean">🌊 Océan (sombre)</option>
+        <option value="theme-night">🌙 Nuit étoilée (sombre)</option>
+      </select>
+      <button type="button" class="btn btn-secondary" id="btnThemeToggle" title="Basculer clair / sombre">🌙 Mode sombre</button>
+    </div>
+  </div>
+
+
+  <!-- ========== NAVIGATION PAR PAGES (v4) ========== -->
+  <nav class="page-nav" id="pageNav" role="tablist" aria-label="Pages du cahier">
+      <button class="page-btn" type="button" role="tab" data-page="page-meta" aria-selected="true"><span class="num">1</span> Infos</button>
+      <button class="page-btn" type="button" role="tab" data-page="page-initial" aria-selected="false"><span class="num">2</span> Idées de départ</button>
+      <button class="page-btn" type="button" role="tab" data-page="page-phases" aria-selected="false"><span class="num">3</span> Phases</button>
+      <button class="page-btn" type="button" role="tab" data-page="page-conclusion" aria-selected="false"><span class="num">4</span> Conclusion</button>
+      <button class="page-btn pyp-only" type="button" role="tab" data-page="page-pyp" aria-selected="false"><span class="num">5</span> Cadre PYP</button>
+      <button class="page-btn pyp-only" type="button" role="tab" data-page="page-action" aria-selected="false"><span class="num">6</span> Action</button>
+  </nav>
+
   <!-- ========== AVANCEMENT (mode PYP) ========== -->
   <div class="progress-wrap pyp-only" id="progressWrap">
     <span class="progress-label" id="progressLabel">Avancement du projet</span>
@@ -402,6 +1490,7 @@
     <span class="progress-label" id="progressDetail"></span>
   </div>
 
+  
   <!-- ========== MÉTADONNÉES (COMPACTES) ========== -->
   <div class="compact-meta">
     <div class="meta-group">
@@ -430,6 +1519,19 @@
     </div>
   </div>
 
+  <!-- ========== ACCROCHES / TRIGGERS PAR TH?ME ========= -->
+  <section class="section-block" id="blockTriggers">
+    <div class="section-header">
+      <h2><span class="badge" style="background:#ffb300;color:#1a202c;">??</span> Scénarios d'enquête (choisissez une accroche)</h2>
+      <span style="font-size:.75rem; color:var(--ink-light);">Cliquez sur une carte pour la charger.</span>
+    </div>
+    <div class="triggers-grid" id="triggersGrid"></div>
+    <div style="text-align:center; margin-top:8px;">
+      <button class="btn btn-small btn-primary" id="btnUseTrigger">✨ Utiliser ce scénario</button>
+    </div>
+  </section>
+
+
   <!-- ========== CADRE PYP (visible en mode PYP uniquement) ========= -->
   <section class="section-block pyp-only" id="blockPYP">
     <div class="section-header">
@@ -450,28 +1552,16 @@
         <div class="pyp-chips" id="pypConcepts"></div>
       </div>
       <div class="pyp-field pyp-field-wide" data-pyp-row="axes">
-        <span class="pyp-label">Axes de recherche <small>(3 maximum)</small></span>
-        <div class="pyp-axes" id="pypAxesList"></div>
-        <button type="button" class="btn btn-small btn-secondary" id="btnAddAxe">➕ Ajouter un axe</button>
-      </div>
-    </div>
-  </section>
+              <span class="pyp-label">Axes de recherche <small>(3 maximum)</small></span>
+              <div class="pyp-axes" id="pypAxesList"></div>
+              <button type="button" class="btn btn-small btn-secondary" id="btnAddAxe">➕ Ajouter un axe</button>
+            </div>
+          </div>
+        </section>
 
-  <!-- ========== SCÉNARIOS (TRIGGERS) – APRES LE THEME ========= -->
-  <section class="section-block" id="blockTriggers">
-    <div class="section-header">
-      <h2><span class="badge" style="background:#ffb300;color:#1a202c;">💡</span> Scénarios d'enquête (choisissez une accroche)</h2>
-      <span style="font-size:.75rem; color:var(--ink-light);">Cliquez sur une carte pour la charger.</span>
-    </div>
-    <div class="triggers-grid" id="triggersGrid"></div>
-    <div style="text-align:center; margin-top:8px;">
-      <button class="btn btn-small btn-primary" id="btnUseTrigger">✨ Utiliser ce scénario</button>
-    </div>
-  </section>
-
-  <!-- ========== CONSTRUCTIONS INITIALES ========= -->
-  <section class="section-block" id="blockInitial">
-    <div class="section-header"><h2><span class="badge">1</span> Conceptions initiales / Hypothèses</h2></div>
+        <!-- ========== CONSTRUCTIONS INITIALES ========= -->
+        <section class="section-block" id="blockInitial">
+          <div class="section-header"><h2><span class="badge">1</span> Conceptions initiales / Hypothèses</h2></div>
     <div class="section-content">
       <div class="observation-block" data-type="initial">
         <div class="obs-header">
@@ -482,7 +1572,30 @@
           <div class="placeholder">📷 Photo optionnelle (schéma, mind‑map, résultat)</div>
           <input type="file" accept="image/*" capture="environment">
         </div>
+        <div class="exp-control-box">
+          <div class="exp-control-title">⚖️ Expérience témoin et variables (rigueur scientifique)</div>
+          <div class="exp-control-fields">
+            <div class="exp-control-field">
+              <label>Ce que je fais varier (le paramètre testé) :</label>
+              <input type="text" data-field="variable" placeholder="Ex. : La quantit? de lumi?re (pot au soleil vs pot dans le noir)">
+            </div>
+            <div class="exp-control-field">
+              <label>Ce que je garde identique pour comparer (le témoin) :</label>
+              <input type="text" data-field="temoin" placeholder="Ex. : M?me terre, m?me graine, m?me arrosage, m?me pot">
+            </div>
+          </div>
+        </div>
         <div class="text-zone">
+          <div class="science-words-bar">
+            <span class="science-words-label">🏷️ Lexique scientifique :</span>
+            <button type="button" class="word-tag" data-word="hypothèse">hypothèse</button>
+            <button type="button" class="word-tag" data-word="expérience témoin">témoin</button>
+            <button type="button" class="word-tag" data-word="paramètre testé">paramètre testé</button>
+            <button type="button" class="word-tag" data-word="observation">observation</button>
+            <button type="button" class="word-tag" data-word="mesure">mesure</button>
+            <button type="button" class="word-tag" data-word="constat">constat</button>
+            <button type="button" class="word-tag" data-word="déduction">déduction</button>
+          </div>
           <select class="scaffolding-select" data-target="textarea">
             <option value="" disabled selected>💡 Début de phrase...</option>
             <option value="Je pense que ">Je pense que…</option>
@@ -525,6 +1638,16 @@
           <input type="file" accept="image/*" capture="environment">
         </div>
         <div class="text-zone">
+          <div class="science-words-bar">
+            <span class="science-words-label">🏷️ Lexique scientifique :</span>
+            <button type="button" class="word-tag" data-word="hypothèse">hypothèse</button>
+            <button type="button" class="word-tag" data-word="expérience témoin">témoin</button>
+            <button type="button" class="word-tag" data-word="paramètre testé">paramètre testé</button>
+            <button type="button" class="word-tag" data-word="observation">observation</button>
+            <button type="button" class="word-tag" data-word="mesure">mesure</button>
+            <button type="button" class="word-tag" data-word="constat">constat</button>
+            <button type="button" class="word-tag" data-word="déduction">déduction</button>
+          </div>
           <select class="scaffolding-select" data-target="textarea">
             <option value="" disabled selected>✅ Début de phrase...</option>
             <option value="J'ai observé que ">J'ai observé que…</option>
@@ -614,9 +1737,58 @@
     <span style="font-size:.7rem; opacity:.7;"><span class="mode-badge" id="modeBadge">Mode élève</span> Version 2.5 — mode élève / enseignant, bibliothèques locales, sauvegarde fichier</span>
   </footer>
 
+
+  <!-- ========== NAVIGATION FLOTTANTE ET OUTILS MAGIQUES ========== -->
+  <div class="floating-nav">
+    <button class="fab-btn" id="btnAssistant" title="Assistant Labo 🤖">🤖</button>
+    <button class="fab-btn" id="btnToolkit" title="Boîte à outils magique ✨">🪄</button>
+    <button class="fab-btn" id="btnSpeakPage" title="Écouter la page 🔊">🔊</button>
+    <button class="fab-btn" id="btnDictate" title="Dicter dans la zone de texte 🎤">🎤</button>
+    <button class="fab-btn" id="btnScrollTop" title="Retour en haut ⬆️">⬆️</button>
+  </div>
+
+
+  <div class="page-pager" id="pagePager">
+    <button class="btn btn-secondary" type="button" id="btnPrevPage">← Page précédente</button>
+    <button class="btn btn-primary" type="button" id="btnNextPage">Page suivante →</button>
+  </div>
+
 </div>
 
 <!-- ==== MODALES ==== -->
+<!-- ==== MODALE BOÎTE À OUTILS MAGIQUE ==== -->
+<div class="modal-overlay" id="modalToolkit">
+  <div class="modal-box">
+    <h3>🪄 Boîte à outils magique</h3>
+    <p>Insère des éléments rigolos dans ton cahier de laboratoire !</p>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+      <button class="btn btn-primary" type="button" id="insertSticker">🌟 Ajouter un Badge de Réussite</button>
+      <button class="btn btn-secondary" type="button" id="insertChecklist">☑️ Ajouter une mini-check-list</button>
+      <button class="btn btn-secondary" type="button" id="insertJoke">🔬 Raconter une blague scientifique</button>
+    </div>
+    <div class="modal-actions" style="margin-top:20px;">
+      <button class="btn btn-primary" type="button" id="toolkitClose">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==== MODALE ASSISTANT LABO ==== -->
+<div class="modal-overlay" id="modalAssistant">
+  <div class="modal-box">
+    <h3>🤖 Assistant Labo</h3>
+    <p id="assistantText" style="font-size:1.05rem; line-height:1.6; margin-bottom:16px;">
+      Coucou ! Je suis ton assistant scientifique. Pour réussir ton expérience, commence par choisir un <strong>thème</strong> et une <strong>question</strong>, puis remplis tes hypothèses dans le bloc 1 !
+    </p>
+    <div style="background:var(--header-bg); padding:12px; border-radius:12px; font-size:0.9rem;">
+      💡 <strong>Astuce du jour :</strong> N'aie pas peur de te tromper, un scientifique teste, observe et apprend de ses erreurs !
+    </div>
+    <div class="modal-actions" style="margin-top:20px;">
+      <button class="btn btn-secondary" type="button" id="assistantVoice">🔊 Lire à voix haute</button>
+      <button class="btn btn-primary" type="button" id="assistantClose">C'est parti !</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modalNewExp">
   <div class="modal-box">
     <h3>⚠️ Nouvelle expérience ?</h3>
@@ -803,6 +1975,61 @@
   </div>
 </div>
 
+
+<!-- ==== MODALE DESSIN D'OBSERVATION ==== -->
+<div class="modal-overlay" id="modalDrawing">
+  <div class="modal-box modal-large" style="text-align:center;">
+    <h3>✏️ Dessin d'observation / Schéma scientifique</h3>
+    <p style="font-size:0.95rem; color:var(--ink-light); margin-bottom:12px;">Dessine au doigt, au stylet ou à la souris ton observation ou ton schéma d’expérience.</p>
+    
+    <div class="draw-toolbar">
+      <span style="font-size:0.85rem; font-weight:700;">Couleurs :</span>
+      <button type="button" class="color-swatch active" data-color="#1a1a1a" style="background:#1a1a1a;" title="Noir"></button>
+      <button type="button" class="color-swatch" data-color="#2563eb" style="background:#2563eb;" title="Bleu"></button>
+      <button type="button" class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="Rouge"></button>
+      <button type="button" class="color-swatch" data-color="#16a34a" style="background:#16a34a;" title="Vert"></button>
+      <button type="button" class="color-swatch" data-color="#ca8a04" style="background:#ca8a04;" title="Jaune / Marron"></button>
+      <button type="button" class="line-size-btn" id="btnEraser" title="Gomme">🧹 Gomme</button>
+
+      <span style="font-size:0.85rem; font-weight:700; margin-left:12px;">Trait :</span>
+      <button type="button" class="line-size-btn active" data-size="3">Fin</button>
+      <button type="button" class="line-size-btn" data-size="6">Moyen</button>
+      <button type="button" class="line-size-btn" data-size="12">Épais</button>
+      <button type="button" class="btn btn-small btn-secondary" id="btnClearCanvas" style="margin-left:auto;">🗑️ Tout effacer</button>
+    </div>
+
+    <div class="draw-canvas-container">
+      <canvas id="drawCanvas" width="760" height="420"></canvas>
+    </div>
+
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button class="btn btn-secondary" type="button" id="drawingCancel">Annuler</button>
+      <button class="btn btn-primary" type="button" id="drawingConfirm">? Ins?rer mon sch?ma dans le cahier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==== MODALE ?VALUATION FORMATIVE (ENSEIGNANT) ==== -->
+<div class="modal-overlay" id="modalEval">
+  <div class="modal-box modal-large">
+    <h3>?? Grille d'Évaluation formative ? Cycle 3 / PYP</h3>
+    <p style="font-size:0.9rem; color:var(--ink-light); margin-bottom:14px;">Cette grille permet d'?valuer la d?marche d'investigation de l'?l?ve. Elle figure dans le bilan de fin de projet.</p>
+    
+    <table class="eval-table" id="evalTable">
+      <thead><tr><th>Comp?tence scientifique</th><th style="width:340px;">Niveau de ma?trise</th></tr></thead>
+      <tbody>
+        <tr data-comp="c1"><td><strong>1. S'interroger et formuler des hypothèses</strong><br><small style="color:var(--ink-light);">Proposer une question testable et une explication plausible.</small></td><td><div class="eval-choices"><button type="button" class="eval-btn" data-val="1">?? Non atteint</button><button type="button" class="eval-btn" data-val="2">?? En cours</button><button type="button" class="eval-btn" data-val="3">?? Atteint</button><button type="button" class="eval-btn" data-val="4">?? D?pass?</button></div></td></tr>
+        <tr data-comp="c2"><td><strong>2. Concevoir l'exp?rience & respecter le témoin</strong><br><small style="color:var(--ink-light);">Isoler la variable test?e et maintenir les autres facteurs constants.</small></td><td><div class="eval-choices"><button type="button" class="eval-btn" data-val="1">?? Non atteint</button><button type="button" class="eval-btn" data-val="2">?? En cours</button><button type="button" class="eval-btn" data-val="3">?? Atteint</button><button type="button" class="eval-btn" data-val="4">?? D?pass?</button></div></td></tr>
+        <tr data-comp="c3"><td><strong>3. Observer, mesurer et enregistrer les donn?es</strong><br><small style="color:var(--ink-light);">Prendre des photos, r?aliser des sch?mas d'observation, dater avec rigueur.</small></td><td><div class="eval-choices"><button type="button" class="eval-btn" data-val="1">?? Non atteint</button><button type="button" class="eval-btn" data-val="2">?? En cours</button><button type="button" class="eval-btn" data-val="3">?? Atteint</button><button type="button" class="eval-btn" data-val="4">?? D?pass?</button></div></td></tr>
+        <tr data-comp="c4"><td><strong>4. Interpréter les résultats et conclure</strong><br><small style="color:var(--ink-light);">Confronter ? l'hypothèse de d?part et formuler la trace du savoir acquis.</small></td><td><div class="eval-choices"><button type="button" class="eval-btn" data-val="1">?? Non atteint</button><button type="button" class="eval-btn" data-val="2">?? En cours</button><button type="button" class="eval-btn" data-val="3">?? Atteint</button><button type="button" class="eval-btn" data-val="4">?? D?pass?</button></div></td></tr>
+        <tr data-comp="c5"><td><strong>5. Communiquer et transmettre</strong><br><small style="color:var(--ink-light);">Expliquer clairement sa recherche (tutorat, restitution, clart? des ?crits).</small></td><td><div class="eval-choices"><button type="button" class="eval-btn" data-val="1">?? Non atteint</button><button type="button" class="eval-btn" data-val="2">?? En cours</button><button type="button" class="eval-btn" data-val="3">?? Atteint</button><button type="button" class="eval-btn" data-val="4">?? D?pass?</button></div></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px;"><label class="pyp-label" for="evalCommentaire">Appr?ciation et conseils de l'enseignant</label><textarea id="evalCommentaire" class="pyp-input" rows="3" placeholder="Points forts de la recherche de l'?l?ve, rigueur scientifique observ?e, pistes d'approfondissement..."></textarea></div>
+    <div class="modal-actions" style="margin-top:20px;"><button class="btn btn-primary" type="button" id="evalClose">Enregistrer & Fermer</button></div>
+  </div>
+</div>
+
 <!-- ==== SCRIPT PRINCIPAL ==== -->
 <script>
 /* ------------------------------------------------------------
@@ -828,6 +2055,7 @@ const TRIGGERS_DB = [
   { id: 't5', emoji: '💧', theme: 'Matiere', title: 'L’eau qui ne veut pas sortir', teaser: 'Verser de l’eau dans un entonnoir… elle s’arrête mystérieusement.' },
   { id: 't6', emoji: '⏳', theme: 'Temps',   title: 'Le temps qui s’étire', teaser: 'Pourquoi une minute d’attente paraît-elle plus longue qu’une minute de jeu ?' }
 ];
+
 
 /* ---------- RÉFÉRENTIELS PYP (IB) ---------- */
 const PYP_THEMES = [
@@ -1108,10 +2336,10 @@ const getDefaultPYP = () => ({
 
 const getDefaultState = () => ({
   meta: { title: '', date: '', author: '', theme: '' },
-  initial: { text: '', image: null, datetime: '' },
+  initial: { text: '', image: null, datetime: '', variable: '', temoin: '' },
   phases: [],
   conclusion: { text: '', image: null, datetime: '' },
-  triggersShown: true,
+  evaluation: { c1: '', c2: '', c3: '', c4: '', c5: '', commentaire: '' },
   iaShown: false,
   pypMode: false,
   largeurConfort: false,
@@ -1129,31 +2357,31 @@ function migrateState(raw) {
   const obj = (v) => (v && typeof v === 'object') ? v : {};
   const arr = (v) => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
   const s = { ...d, ...raw };
-  s.meta = { ...d.meta, ...obj(raw.meta) };
-  s.initial = { ...d.initial, ...obj(raw.initial) };
-  s.conclusion = { ...d.conclusion, ...obj(raw.conclusion) };
-  s.phases = Array.isArray(raw.phases) ? raw.phases.map(p => ({ text: '', image: null, datetime: '', cycle: '', ...obj(p) })) : [];
-  s.aiSettings = { ...d.aiSettings, ...obj(raw.aiSettings) };
-  s.triggersShown = raw.triggersShown !== undefined ? !!raw.triggersShown : true;
-  s.iaShown = !!raw.iaShown;
-  s.pypMode = !!raw.pypMode;
-  s.largeurConfort = !!raw.largeurConfort;
-  s.guide = { done: (Array.isArray(obj(raw.guide).done) ? obj(raw.guide).done.filter(n => typeof n === 'number') : []) };
-  s.docs = { ...d.docs, ...obj(raw.docs) };
-  s.restitution = { ...d.restitution, ...obj(raw.restitution) };
-  const rp = obj(raw.pyp);
-  const axes = arr(rp.axes).slice(0, PYP_MAX_AXES);
-  s.pyp = {
-    ...d.pyp, ...rp,
-    theme: rp.theme || '',
-    ideeCentrale: rp.ideeCentrale || '',
-    concepts: arr(rp.concepts),
-    axes: axes.length ? axes : [''],
-    profil: arr(rp.profil),
-    action: { ...d.pyp.action, ...obj(rp.action) }
-  };
-  return s;
-}
+    s.meta = { ...d.meta, ...obj(raw.meta) };
+    s.initial = { ...d.initial, variable: '', temoin: '', ...obj(raw.initial) };
+    s.evaluation = { ...d.evaluation, ...obj(raw.evaluation) };
+    s.conclusion = { ...d.conclusion, ...obj(raw.conclusion) };
+    s.phases = Array.isArray(raw.phases) ? raw.phases.map(p => ({ text: '', image: null, datetime: '', cycle: '', variable: '', temoin: '', ...obj(p) })) : [];
+    s.aiSettings = { ...d.aiSettings, ...obj(raw.aiSettings) };
+    s.iaShown = !!raw.iaShown;
+    s.pypMode = !!raw.pypMode;
+    s.largeurConfort = !!raw.largeurConfort;
+    s.guide = { done: (Array.isArray(obj(raw.guide).done) ? obj(raw.guide).done.filter(n => typeof n === 'number') : []) };
+    s.docs = { ...d.docs, ...obj(raw.docs) };
+    s.restitution = { ...d.restitution, ...obj(raw.restitution) };
+    const rp = obj(raw.pyp);
+    const axes = arr(rp.axes).slice(0, PYP_MAX_AXES);
+    s.pyp = {
+      ...d.pyp, ...rp,
+      theme: rp.theme || '',
+      ideeCentrale: rp.ideeCentrale || '',
+      concepts: arr(rp.concepts),
+      axes: axes.length ? axes : [''],
+      profil: arr(rp.profil),
+      action: { ...d.pyp.action, ...obj(rp.action) }
+    };
+    return s;
+  }
 function loadState() {
   let raw = null;
   try {
@@ -1193,6 +2421,10 @@ function renderBlock(blockEl, data, type) {
   if(!blockEl) return;
   blockEl.querySelector('[data-field="text"]').value = data.text || '';
   blockEl.querySelector('[data-field="datetime"]').value = data.datetime || '';
+  const varInp = blockEl.querySelector('[data-field="variable"]');
+  if(varInp) varInp.value = data.variable || '';
+  const temInp = blockEl.querySelector('[data-field="temoin"]');
+  if(temInp) temInp.value = data.temoin || '';
   updateCharCount(blockEl);
   const imgZone = blockEl.querySelector('[data-field="image"]');
   const existing = imgZone.querySelector('img');
@@ -1213,23 +2445,50 @@ function updateCharCount(block) {
 }
 
 /* ---------- TRIGGERS ---------- */
+function availableTriggers() {
+  const th = state.meta.theme;
+  if(!th) return TRIGGERS_DB;
+  return TRIGGERS_DB.filter(t => t.theme === th);
+}
 function renderTriggersUI() {
   const grid = $('#triggersGrid');
   if(!grid) return;
   grid.innerHTML = '';
-  TRIGGERS_DB.forEach(t => {
+  const list = availableTriggers();
+  list.forEach(t => {
     const card = document.createElement('div');
     card.className = 'trigger-card';
-    card.innerHTML = `<div class="emoji">${t.emoji}</div><div class="title">${t.title}</div><div class="teaser">${t.teaser}</div>`;
-    card.onclick = () => fillTrigger(t);
+    card.innerHTML = `<div class="emoji">${t.emoji}</div><div class="title">${esc(t.title)}</div><div class="teaser">${esc(t.teaser)}</div>`;
+    card.onclick = () => {
+      $$('.trigger-card', grid).forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      fillTrigger(t);
+    };
     grid.appendChild(card);
   });
 }
 function toggleTriggersVisibility() {
   const block = $('#blockTriggers');
   if(block) {
-    block.style.display = state.triggersShown ? 'block' : 'none';
+    const list = availableTriggers();
+    const show = (state.triggersShown || !!state.meta.theme) && list.length > 0;
+    block.style.display = show ? 'block' : 'none';
+    if(show) renderTriggersUI();
   }
+}
+function fillTrigger(t) {
+  if(!t) return;
+  state.meta.title = t.title;
+  state.meta.date = new Date().toISOString().split('T')[0];
+  state.meta.theme = t.theme || state.meta.theme || '';
+  state.initial = {
+    ...state.initial,
+    text: `✨ ${t.teaser}\n\nJe pense que…`
+  };
+  saveState();
+  renderMeta();
+  renderBlock($('#blockInitial .observation-block'), state.initial, 'initial');
+  showStatus(`Scénario « ${t.title} » sélectionné !`);
 }
 
 /* ---------- PHASES ---------- */
@@ -1273,14 +2532,38 @@ function createPhaseBlock(data, idx) {
     </div>
     <div class="pyp-cycle-hint pyp-only"></div>
     <div class="img-zone" data-field="image">
-      <div class="placeholder">📷 Photo de l'étape</div>
+      <div class="placeholder">📷 Photo ou schéma de l'étape</div>
       <input type="file" accept="image/*">
       <div class="img-actions">
-        <button class="btn btn-small btn-secondary btn-cam" type="button">📸</button>
-        <button class="btn btn-small btn-danger" type="button" data-action="clear">❌</button>
+        <button class="btn btn-small btn-secondary btn-cam" type="button" title="Prendre / importer une photo">📸 Photo</button>
+        <button class="btn btn-small btn-secondary btn-draw" type="button" title="Dessiner un schéma ou un croquis">✏️ Dessiner</button>
+        <button class="btn btn-small btn-danger" type="button" data-action="clear" title="Supprimer l'image">❌</button>
+      </div>
+    </div>
+    <div class="exp-control-box">
+      <div class="exp-control-title">⚖️ Expérience témoin & variable</div>
+      <div class="exp-control-fields">
+        <div class="exp-control-field">
+          <label>Paramètre testé (ce qui change) :</label>
+          <input type="text" data-field="variable" placeholder="Ex. : Arrosage avec eau salée" value="${esc(data.variable || '')}">
+        </div>
+        <div class="exp-control-field">
+          <label>Témoin (ce qui reste identique) :</label>
+          <input type="text" data-field="temoin" placeholder="Ex. : Même plante, même terre, eau douce" value="${esc(data.temoin || '')}">
+        </div>
       </div>
     </div>
     <div class="text-zone">
+      <div class="science-words-bar">
+        <span class="science-words-label">🏷️ Lexique :</span>
+        <button type="button" class="word-tag" data-word="observation">observation</button>
+        <button type="button" class="word-tag" data-word="mesure">mesure</button>
+        <button type="button" class="word-tag" data-word="expérience témoin">témoin</button>
+        <button type="button" class="word-tag" data-word="paramètre testé">paramètre testé</button>
+        <button type="button" class="word-tag" data-word="résultat">résultat</button>
+        <button type="button" class="word-tag" data-word="constat">constat</button>
+        <button type="button" class="word-tag" data-word="déduction">déduction</button>
+      </div>
       <select class="scaffolding-select" data-target="textarea">
         <option value="" disabled selected>📝 Début de phrase...</option>
         <option value="J'observe que ">J'observe que…</option>
@@ -1479,57 +2762,56 @@ function askAI() {
     });
 }
 
-/* ---------- UTILISER UN TRIGGER ---------- */
-function fillTrigger(t) {
-  // Mise à jour compacte des champs principaux
-  state.meta.title = t.title;
-  state.meta.date = new Date().toISOString().split('T')[0];
-  state.meta.theme = t.theme || '';
-
-  // Remplit le bloc initial avec une accroche
-  state.initial = {
-    text: `✨ ${t.teaser}\n\nJe pense que…`,
-    image: null,
-    datetime: ''
-  };
-
-  // Réinitialise les phases et la conclusion (vide)
-  state.phases = [];
-  state.conclusion = { text: '', image: null, datetime: '' };
-
-  // Sauvegarde + réaffichage de l’interface
-  saveState();
-  renderMeta();
-  renderBlock($('#blockInitial .observation-block'), state.initial, 'initial');
-  renderBlock($('#blockConclusion .observation-block'), state.conclusion, 'conclusion');
-  renderPhases();
-
-  showStatus(`Scénario « ${t.title} » chargé !`);
-  closeAllModals();
-}
-
 /* ---------- GESTIONNAIRE DES IMAGES ---------- */
-function handleImageUpload(input, block) {
-  const file = input.files[0];
-  if(!file) return;
-  if(!file.type.startsWith('image/')) return alert('Seules les images sont autorisées.');
-  if(file.size > 5*1024*1024) return alert('Image trop lourde (max 5Mo).');
+/* ---------- COMPRESSION D'IMAGE ET DESSIN D'OBSERVATION ---------- */
+function compressImageFile(file, maxWidth=1024, maxHeight=1024, quality=.75) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader(); reader.onerror=reject;
+    reader.onload=e=>{ const img=new Image(); img.onerror=reject; img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>maxWidth||h>maxHeight){ const scale=Math.min(maxWidth/w,maxHeight/h); w=Math.round(w*scale); h=Math.round(h*scale); }
+      const canvas=document.createElement('canvas'); canvas.width=w; canvas.height=h;
+      const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+      resolve(canvas.toDataURL('image/jpeg',quality));
+    }; img.src=e.target.result; }; reader.readAsDataURL(file);
+  });
+}
+function setImageOnBlock(block,dataUrl){
+  const zone=block&&block.querySelector('[data-field="image"]'); if(!zone)return;
+  const old=zone.querySelector('img'); if(old)old.remove();
+  const img=document.createElement('img'); img.src=dataUrl; zone.classList.add('has-img');
+  zone.insertBefore(img,zone.querySelector('.placeholder')); const ph=zone.querySelector('.placeholder'); if(ph)ph.style.display='none';
+  saveBlockData(block); debounceSave(); if(typeof updateGamification==='function')updateGamification();
+}
+let targetBlockForDrawing=null,drawCanvas,drawCtx,isDrawing=false,currentColor='#1a1a1a',currentSize=3;
+function initDrawingCanvas(){
+  drawCanvas=document.getElementById('drawCanvas'); if(!drawCanvas)return; drawCtx=drawCanvas.getContext('2d'); clearDrawingCanvas();
+  drawCanvas.addEventListener('pointerdown',e=>{isDrawing=true;drawCanvas.setPointerCapture(e.pointerId);const r=drawCanvas.getBoundingClientRect();drawCtx.beginPath();drawCtx.moveTo((e.clientX-r.left)*drawCanvas.width/r.width,(e.clientY-r.top)*drawCanvas.height/r.height);});
+  drawCanvas.addEventListener('pointermove',e=>{if(!isDrawing)return;const r=drawCanvas.getBoundingClientRect();drawCtx.strokeStyle=currentColor;drawCtx.lineWidth=currentSize;drawCtx.lineCap='round';drawCtx.lineTo((e.clientX-r.left)*drawCanvas.width/r.width,(e.clientY-r.top)*drawCanvas.height/r.height);drawCtx.stroke();});
+  ['pointerup','pointercancel'].forEach(t=>drawCanvas.addEventListener(t,()=>{isDrawing=false;}));
+  document.querySelectorAll('.color-swatch').forEach(b=>b.addEventListener('click',()=>{currentColor=b.dataset.color;}));
+  const er=document.getElementById('btnEraser'); if(er)er.addEventListener('click',()=>{currentColor='#fff';});
+  document.querySelectorAll('.line-size-btn[data-size]').forEach(b=>b.addEventListener('click',()=>{currentSize=parseInt(b.dataset.size,10);}));
+  const clear=document.getElementById('btnClearCanvas'); if(clear)clear.addEventListener('click',clearDrawingCanvas);
+  const cancel=document.getElementById('drawingCancel'); if(cancel)cancel.addEventListener('click',closeAllModals);
+  const confirm=document.getElementById('drawingConfirm'); if(confirm)confirm.addEventListener('click',()=>{if(targetBlockForDrawing)setImageOnBlock(targetBlockForDrawing,drawCanvas.toDataURL('image/jpeg',.85));closeAllModals();});
+}
+function clearDrawingCanvas(){if(!drawCtx)return;drawCtx.fillStyle='#fff';drawCtx.fillRect(0,0,drawCanvas.width,drawCanvas.height);}
+function openDrawingModal(block){targetBlockForDrawing=block;clearDrawingCanvas();openModal('modalDrawing');}
+function renderEvaluationModal(){const ev=state.evaluation||{};document.querySelectorAll('#evalTable tr[data-comp]').forEach(tr=>tr.querySelectorAll('.eval-btn').forEach(b=>{b.className='eval-btn';if(b.dataset.val===ev[tr.dataset.comp])b.classList.add('selected-'+b.dataset.val);}));const t=document.getElementById('evalCommentaire');if(t)t.value=ev.commentaire||'';}
+function initEvaluationHandlers(){
+  const table=document.getElementById('evalTable'); if(table)table.addEventListener('click',e=>{const b=e.target.closest('.eval-btn');if(!b)return;state.evaluation=state.evaluation||{};state.evaluation[b.closest('tr').dataset.comp]=b.dataset.val;renderEvaluationModal();saveState();debounceSave();});
+  const t=document.getElementById('evalCommentaire');if(t)t.addEventListener('input',()=>{state.evaluation=state.evaluation||{};state.evaluation.commentaire=t.value;debounceSave();});
+  const close=document.getElementById('evalClose');if(close)close.addEventListener('click',closeAllModals);
+}
+function evalBilanHTML(){const ev=state.evaluation||{};const keys=['c1','c2','c3','c4','c5'];if(!keys.some(k=>ev[k])&&!String(ev.commentaire||'').trim())return '';const labels={'1':'?? Non atteint','2':'?? En cours','3':'?? Atteint','4':'?? D?pass?'};const rows=keys.map(k=>'<tr><td>'+esc(k)+'</td><td>'+esc(labels[ev[k]]||'? Non ?valu?')+'</td></tr>').join('');return '<h2>Évaluation formative des comp?tences scientifiques</h2><table><tbody>'+rows+'</tbody></table>'+(ev.commentaire?'<div class="doc-box"><strong>Appr?ciation :</strong> '+esc(ev.commentaire)+'</div>':'');}
 
-  const reader = new FileReader();
-  reader.onload = e => {
-    const imgZone = block.querySelector('[data-field="image"]');
-    const existing = imgZone.querySelector('img');
-    if(existing) existing.remove();
-    const img = document.createElement('img');
-    img.src = e.target.result;
-    imgZone.classList.add('has-img');
-    imgZone.insertBefore(img, imgZone.querySelector('.placeholder'));
-    imgZone.querySelector('.placeholder').style.display = 'none';
-    saveBlockData(block);
-    debounceSave();
-  };
-  reader.readAsDataURL(file);
-  input.value = '';
+function handleImageUpload(input, block) {
+  const file=input.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/'))return alert('Seules les images sont autoris?es.');
+  showStatus("Optimisation de l'image en cours?");
+  compressImageFile(file).then(data=>{setImageOnBlock(block,data);showStatus('Image ajout?e et optimis?e ?');}).catch(()=>alert("Erreur lors du traitement de l'image."));
+  input.value='';
 }
 
 /* ---------- ACTIONS ---------- */
@@ -1539,7 +2821,15 @@ function saveBlockData(block) {
   const ta = block.querySelector('[data-field="text"]');
   const dt = block.querySelector('[data-field="datetime"]');
   const img = block.querySelector('[data-field="image"] img');
-  const d = { text: ta ? ta.value : '', datetime: dt ? dt.value : '', image: img ? img.src : null };
+  const varInp = block.querySelector('[data-field="variable"]');
+  const temInp = block.querySelector('[data-field="temoin"]');
+  const d = {
+    text: ta ? ta.value : '',
+    datetime: dt ? dt.value : '',
+    image: img ? img.src : null,
+    variable: varInp ? varInp.value : '',
+    temoin: temInp ? temInp.value : ''
+  };
   if(type === 'initial') state.initial = d;
   else if(type === 'conclusion') state.conclusion = d;
   else if(type === 'action') state.pyp.action = { ...state.pyp.action, ...d };
@@ -1715,9 +3005,10 @@ function generatePDF() {
   const source = $('#appContainer');
   const clone = source.cloneNode(true);
   clone.removeAttribute('id');
+  clone.querySelectorAll('.section-block, .compact-meta').forEach(function(s){ s.style.display = 'block'; });
   flattenFormForPDF(source, clone);
   /* Nettoyage UI pour le PDF */
-  clone.querySelectorAll('.btn, .char-count, .img-actions, .btn-delete-obs, .add-phase-btn, .lab-footer, .compact-meta, .section-header h2 .badge, .pyp-cycle-hint, .progress-wrap, #blockTriggers, #blockIA').forEach(e=>e.remove());
+  clone.querySelectorAll('.btn, .char-count, .img-actions, .btn-delete-obs, .add-phase-btn, .lab-footer, .compact-meta, .section-header h2 .badge, .pyp-cycle-hint, .progress-wrap, .page-nav, .page-pager, .gamify-bar, .floating-nav, #blockTriggers, #blockIA').forEach(e=>e.remove());
   clone.querySelectorAll('.img-zone:not(.has-img)').forEach(z=>z.style.display='none');
   preparePYPForPDF(clone);
   clone.style.maxWidth='800px'; clone.style.margin='0 auto';
@@ -1908,6 +3199,7 @@ function ouvrirEtape(cycleValue) {
   }
   closeAllModals();
   const idx = state.phases.findIndex(p => p.cycle === cycleValue);
+  if(typeof showPage === 'function') showPage('page-phases');
   const block = $$('#phases-container .observation-block')[idx];
   if(block) {
     block.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -2277,8 +3569,283 @@ document.addEventListener('DOMContentLoaded', ()=>{
   applyModules();
   saveState(); // migration silencieuse
   applyMode();
+  if(typeof initV4 === 'function') initV4();
   showStatus(state.pypMode ? 'Application prête — mode PYP actif.' : 'Application prête.');
 });
+
+
+/* ============================================================
+   v4 — THEMES, PAGES, GAMIFICATION, VOIX
+============================================================ */
+const THEME_KEY = 'labo_theme_v1';
+const THEME_LIGHT_KEY = 'labo_theme_light_v1';
+const THEME_DARK_KEY = 'labo_theme_dark_v1';
+const THEMES_CLAIR = ['theme-pastel','theme-pastel-soft','theme-sunshine','theme-candy',
+                      'theme-jungle','theme-sunset','theme-minimal','theme-rainbow'];
+const THEMES_SOMBRE = ['theme-space','theme-forest-dark','theme-ocean','theme-night'];
+const TOUS_THEMES = THEMES_CLAIR.concat(THEMES_SOMBRE);
+const PAGE_ORDER = ['page-meta','page-initial','page-phases','page-conclusion','page-pyp','page-action'];
+const PAGE_LABELS = {
+  'page-meta':'Infos', 'page-initial':'Idées de départ',
+  'page-phases':'Phases', 'page-conclusion':'Conclusion', 'page-pyp':'Cadre PYP', 'page-action':'Action'
+};
+let CURRENT_PAGE = 'page-meta';
+
+function applyTheme(name) {
+  if(TOUS_THEMES.indexOf(name) < 0) name = 'theme-pastel';
+  TOUS_THEMES.forEach(function(t){ document.body.classList.remove(t); });
+  document.body.classList.add(name);
+  try {
+    localStorage.setItem(THEME_KEY, name);
+    if(THEMES_SOMBRE.indexOf(name) >= 0) localStorage.setItem(THEME_DARK_KEY, name);
+    else localStorage.setItem(THEME_LIGHT_KEY, name);
+  } catch(e) {}
+  const sel = document.getElementById('themeSelector');
+  if(sel) sel.value = name;
+  const btn = document.getElementById('btnThemeToggle');
+  if(btn) btn.textContent = (THEMES_SOMBRE.indexOf(name) >= 0) ? '☀️ Mode clair' : '🌙 Mode sombre';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', getComputedStyle(document.body).backgroundColor);
+}
+
+function toggleThemeMode() {
+  const sombre = THEMES_SOMBRE.some(function(t){ return document.body.classList.contains(t); });
+  let cible;
+  try {
+    cible = sombre ? (localStorage.getItem(THEME_LIGHT_KEY) || 'theme-pastel')
+                   : (localStorage.getItem(THEME_DARK_KEY) || 'theme-space');
+  } catch(e) { cible = sombre ? 'theme-pastel' : 'theme-space'; }
+  applyTheme(cible);
+}
+
+function visiblePages() {
+  const pyp = document.body.classList.contains('pyp-mode');
+  return PAGE_ORDER.filter(function(id){
+    return pyp || (id !== 'page-pyp' && id !== 'page-action');
+  });
+}
+
+function showPage(id, noScroll) {
+  if(PAGE_ORDER.indexOf(id) < 0) return;
+  document.body.setAttribute('data-page', id);
+  CURRENT_PAGE = id;
+  document.querySelectorAll('.page-btn').forEach(function(b){
+    const on = b.dataset.page === id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const liste = visiblePages();
+  const i = liste.indexOf(id);
+  const prev = document.getElementById('btnPrevPage');
+  const next = document.getElementById('btnNextPage');
+  if(prev) {
+    prev.disabled = (i <= 0);
+    prev.textContent = i > 0 ? ('← ' + PAGE_LABELS[liste[i-1]]) : '← Début';
+  }
+  if(next) {
+    next.disabled = (i >= liste.length - 1);
+    next.textContent = (i >= 0 && i < liste.length - 1) ? (PAGE_LABELS[liste[i+1]] + ' →') : 'Fin ✓';
+  }
+  try { history.replaceState(null, '', '#' + id); } catch(e) {}
+  if(!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goRelative(step) {
+  const liste = visiblePages();
+  const i = liste.indexOf(CURRENT_PAGE);
+  const j = i + step;
+  if(j >= 0 && j < liste.length) showPage(liste[j]);
+}
+
+/* ---------- Gamification ---------- */
+function updateGamification() {
+  let etoiles = 0;
+  const metaOk = ['expTitle','expAuthor','expTheme'].filter(function(id){
+    const el = document.getElementById(id);
+    return el && String(el.value || '').trim();
+  }).length;
+  etoiles += metaOk;
+  document.querySelectorAll('textarea').forEach(function(ta){
+    const n = (ta.value || '').trim().length;
+    if(n > 9) etoiles += 1;
+    if(n > 120) etoiles += 1;
+  });
+  if((document.getElementById('pypIdeeCentrale') || {}).value) etoiles += 1;
+  const compteur = document.getElementById('starCounter');
+  if(compteur) compteur.textContent = '⭐ ' + etoiles + ' étoile' + (etoiles > 1 ? 's' : '');
+  const badge = document.getElementById('badgeStatus');
+  if(badge) {
+    let nom = '🐣 Débutant';
+    if(etoiles >= 4) nom = '🚀 Apprenti';
+    if(etoiles >= 8) nom = '🔬 Chercheur';
+    if(etoiles >= 12) nom = '🌟 Expert du labo';
+    badge.textContent = nom;
+  }
+}
+
+/* ---------- Voix ---------- */
+let dernierChamp = null;
+document.addEventListener('focusin', function(e){
+  if(e.target && e.target.tagName === 'TEXTAREA') dernierChamp = e.target;
+});
+
+function lireTexte(texte) {
+  if(!('speechSynthesis' in window)) { alert("La lecture vocale n'est pas disponible dans ce navigateur."); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte);
+  u.lang = 'fr-FR'; u.rate = 0.95; u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+}
+
+function lirePageCourante() {
+  const page = document.getElementById(CURRENT_PAGE);
+  if(!page) return;
+  const morceaux = [];
+  page.querySelectorAll('h2, label, .pyp-label, .placeholder, textarea, input[type="text"]').forEach(function(el){
+    if(el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+      const ph = el.getAttribute('placeholder');
+      if(ph) morceaux.push(ph);
+      return;
+    }
+    const t = (el.textContent || '').trim();
+    if(t) morceaux.push(t);
+  });
+  const texte = morceaux.slice(0, 14).join('. ');
+  lireTexte(texte || 'Cette page est vide pour le moment.');
+}
+
+function dicter() {
+  const Reco = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const bouton = document.getElementById('btnDictate');
+  if(!Reco) { alert("La dictée vocale n'est pas disponible ici (essaie Chrome ou Edge)."); return; }
+  if(!dernierChamp) {
+    const cible = document.getElementById(CURRENT_PAGE);
+    const ta = cible ? cible.querySelector('textarea') : null;
+    if(!ta) { alert('Clique d’abord dans une zone de texte, puis appuie sur 🎤.'); return; }
+    dernierChamp = ta;
+  }
+  const reco = new Reco();
+  reco.lang = 'fr-FR';
+  reco.interimResults = false;
+  reco.maxAlternatives = 1;
+  if(bouton) bouton.classList.add('listening');
+  showStatus('🎤 Je t’écoute… parle normalement.');
+  reco.onresult = function(ev){
+    const txt = ev.results[0][0].transcript;
+    const ta = dernierChamp;
+    if(ta) {
+      ta.value += (ta.value && !/\s$/.test(ta.value) ? ' ' : '') + txt;
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+      ta.focus();
+    }
+    showStatus('✅ Texte ajouté : « ' + txt + ' »');
+    updateGamification();
+  };
+  reco.onerror = function(){ showStatus('❌ Je n’ai pas réussi à écouter. Réessaie.'); };
+  reco.onend = function(){ if(bouton) bouton.classList.remove('listening'); };
+  try { reco.start(); } catch(e) { if(bouton) bouton.classList.remove('listening'); }
+}
+
+/* ---------- Assistant & boîte à outils ---------- */
+function initAssistantEtOutils() {
+  const ouvrir = function(id){ const m = document.getElementById(id); if(m) m.classList.add('active'); };
+
+  const bAsst = document.getElementById('btnAssistant');
+  if(bAsst) bAsst.onclick = function(){ ouvrir('modalAssistant'); };
+  const aClose = document.getElementById('assistantClose');
+  if(aClose) aClose.onclick = function(){ closeAllModals(); };
+  const aVoice = document.getElementById('assistantVoice');
+  if(aVoice) aVoice.onclick = function(){
+    const t = document.getElementById('assistantText');
+    lireTexte(t ? t.textContent : 'Bonjour !');
+  };
+
+  const bTool = document.getElementById('btnToolkit');
+  if(bTool) bTool.onclick = function(){ ouvrir('modalToolkit'); };
+  const tClose = document.getElementById('toolkitClose');
+  if(tClose) tClose.onclick = function(){ closeAllModals(); };
+
+  const outils = {
+    insertSticker: ' 🌟 [Badge du super scientifique obtenu !] ',
+    insertChecklist: '\n- [ ] J’ai préparé mon matériel\n- [ ] J’ai observé attentivement\n- [ ] J’ai noté mes résultats\n',
+    insertJoke: '\n💡 Le savais-tu ? Pourquoi les plongeurs plongent-ils en arrière ? Parce que sinon ils tombent dans le bateau ! 🚤\n'
+  };
+  Object.keys(outils).forEach(function(id){
+    const b = document.getElementById(id);
+    if(!b) return;
+    b.onclick = function(){
+      const ta = dernierChamp || document.querySelector('.page-content.active textarea') || document.querySelector('textarea');
+      if(ta) {
+        ta.value += outils[id];
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
+      }
+      closeAllModals();
+      updateGamification();
+    };
+  });
+
+  const haut = document.getElementById('btnScrollTop');
+  if(haut) haut.onclick = function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const parle = document.getElementById('btnSpeakPage');
+  if(parle) parle.onclick = lirePageCourante;
+  const dicte = document.getElementById('btnDictate');
+  if(dicte) dicte.onclick = dicter;
+
+  document.querySelectorAll('.text-zone').forEach(function(tz){
+    if(tz.querySelector('.voice-btn')) return;
+    const barre = tz.querySelector('.char-count') || tz;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'voice-btn';
+    b.innerHTML = '🎤 Dicter';
+    b.title = 'Dicter ce texte à voix haute';
+    b.onclick = function(){
+      const ta = tz.querySelector('textarea');
+      if(ta) dernierChamp = ta;
+      dicter();
+    };
+    barre.appendChild(b);
+  });
+}
+
+/* ---------- Init ---------- */
+function initV4() {
+  let theme = 'theme-pastel';
+  try { theme = localStorage.getItem(THEME_KEY) || 'theme-pastel'; } catch(e) {}
+  applyTheme(theme);
+
+  const sel = document.getElementById('themeSelector');
+  if(sel) sel.onchange = function(e){ applyTheme(e.target.value); showStatus('🎨 Couleurs changées !'); };
+  const bascule = document.getElementById('btnThemeToggle');
+  if(bascule) bascule.onclick = toggleThemeMode;
+
+  const nav = document.getElementById('pageNav');
+  if(nav) {
+    nav.querySelectorAll('.page-btn').forEach(function(b){
+      b.onclick = function(){ showPage(b.dataset.page); };
+    });
+    nav.addEventListener('keydown', function(e){
+      const liste = Array.prototype.slice.call(document.querySelectorAll('.page-btn.active'));
+      if(!liste.length) return;
+      if(e.key === 'ArrowRight') { e.preventDefault(); goRelative(1); }
+      if(e.key === 'ArrowLeft')  { e.preventDefault(); goRelative(-1); }
+    });
+  }
+  const prev = document.getElementById('btnPrevPage');
+  if(prev) prev.onclick = function(){ goRelative(-1); };
+  const next = document.getElementById('btnNextPage');
+  if(next) next.onclick = function(){ goRelative(1); };
+
+  initAssistantEtOutils();
+  initDrawingCanvas();
+  initEvaluationHandlers();
+
+  let depart = 'page-meta';
+  const hash = (location.hash || '').replace('#', '');
+  if(hash && document.getElementById(hash)) depart = hash;
+  showPage(depart, true);
+  updateGamification();
+}
 
 /* Saisie : enregistrement automatique */
 document.addEventListener('input', e => {
@@ -2290,10 +3857,11 @@ document.addEventListener('input', e => {
   if(DOC_FIELDS[t.id]) { const [grp, key] = DOC_FIELDS[t.id]; state[grp][key] = t.value; debounceSave(); return; }
   if(t.matches('.pyp-axe-input')) { state.pyp.axes[parseInt(t.dataset.axeIndex, 10)] = t.value; debounceSave(); return; }
   const block = t.closest('.observation-block');
-  if(block && t.matches('[data-field="text"], [data-field="datetime"]')) {
+  if(block && t.matches('[data-field="text"], [data-field="datetime"], [data-field="variable"], [data-field="temoin"]')) {
     if(t.tagName === 'TEXTAREA') updateCharCount(block);
     saveBlockData(block); debounceSave();
   }
+  if(typeof updateGamification === 'function') updateGamification();
 });
 
 /* Code enseignant : touche Entrée */
@@ -2347,6 +3915,27 @@ document.addEventListener('click', e=>{
   }
   const btn = e.target.closest('button'); if(!btn) return;
 
+  // Lexique scientifique
+  if(btn.matches('.word-tag') && btn.dataset.word) {
+    const block = btn.closest('.observation-block') || btn.closest('.section-block');
+    const ta = block ? block.querySelector('textarea') : document.querySelector('textarea:focus');
+    if(ta) {
+      const mot = btn.dataset.word;
+      const start = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+      const end = ta.selectionEnd != null ? ta.selectionEnd : ta.value.length;
+      const before = ta.value.substring(0, start);
+      const after = ta.value.substring(end);
+      const spaceBefore = (before.length > 0 && !before.endsWith(' ') && !before.endsWith('\n')) ? ' ' : '';
+      const spaceAfter = (after.length > 0 && !after.startsWith(' ') && !after.startsWith('.') && !after.startsWith(',')) ? ' ' : '';
+      ta.value = before + spaceBefore + mot + spaceAfter + after;
+      ta.focus();
+      const newPos = start + spaceBefore.length + mot.length + spaceAfter.length;
+      ta.setSelectionRange(newPos, newPos);
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    return;
+  }
+
   // Barre haute
   if(btn.id==='btnNewExp') openModal('modalNewExp');
   if(btn.id==='btnSaveLocal') { saveState(); showStatus('Sauvegardé manuellement ✅'); }
@@ -2382,6 +3971,16 @@ document.addEventListener('click', e=>{
   if(btn.id==='settingsCancel') closeAllModals();
   if(btn.id==='settingsSave') saveSettingsModal();
   if(btn.id==='btnAskAI') askAI();
+
+  // Dessin & Évaluation
+  if(btn.matches('.btn-draw')) {
+    const block = btn.closest('.observation-block');
+    if(block) openDrawingModal(block);
+  }
+  if(btn.id==='btnEval' && !isEleve()) {
+    renderEvaluationModal();
+    openModal('modalEval');
+  }
 
   // Triggers
   if(btn.id==='btnUseTrigger') {
